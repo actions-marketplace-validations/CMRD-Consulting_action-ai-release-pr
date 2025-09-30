@@ -235,7 +235,7 @@ _Screenshot showing the complete PR description with release notes, changes summ
 
 After creating the draft release, the action automatically adds a comment to the PR with a direct link to the draft release for easy access.
 
-![Draft Release Comment](docs/screenshots/draft-release-comment.png)
+![Screenshot of the draft release comment on the pull request](docs/screenshots/draft-release-comment.png)
 
 _Screenshot showing the automatic comment added to the PR with a link to the draft release._
 
