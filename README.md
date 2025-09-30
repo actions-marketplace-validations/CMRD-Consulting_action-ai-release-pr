@@ -1,5 +1,9 @@
 # AI Release PR Creator
 
+[![CI](https://github.com/CMRD-Consulting/action-ai-release-pr/actions/workflows/ci.yml/badge.svg)](https://github.com/CMRD-Consulting/action-ai-release-pr/actions/workflows/ci.yml)
+[![Security](https://github.com/CMRD-Consulting/action-ai-release-pr/actions/workflows/security.yml/badge.svg)](https://github.com/CMRD-Consulting/action-ai-release-pr/actions/workflows/security.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 A GitHub Action that automatically creates release branch PRs with AI-generated release notes using Google Gemini. This action is designed to be run manually and helps streamline the release process by creating a PR from your develop branch to your production branch with comprehensive release notes.
 
 **Developed by [CMRD Consulting](https://cmrd.dev)**

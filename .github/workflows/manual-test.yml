@@ -1,0 +1,80 @@
+name: Manual Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      production_branch:
+        description: 'Production branch name'
+        required: true
+        default: 'main'
+      develop_branch:
+        description: 'Develop branch name'
+        required: true
+        default: 'develop'
+      labels:
+        description: 'Labels to apply (comma-separated)'
+        required: false
+        default: 'release,test'
+      test_repository:
+        description: 'Test repository (owner/repo)'
+        required: false
+        default: ''
+
+jobs:
+  manual-test:
+    name: Manual Test
+    runs-on: ubuntu-latest
+    if: github.event.inputs.test_repository != ''
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Git
+        run: |
+          git config --global user.name "Test User"
+          git config --global user.email "test@example.com"
+
+      - name: Test with real repository
+        uses: ./ # Use local action
+        with:
+          production_branch: ${{ github.event.inputs.production_branch }}
+          develop_branch: ${{ github.event.inputs.develop_branch }}
+          labels: ${{ github.event.inputs.labels }}
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Output Results
+        run: |
+          echo "✅ Manual test completed successfully!"
+          echo "Check the outputs above for PR details."
+
+  local-test:
+    name: Local Test
+    runs-on: ubuntu-latest
+    if: github.event.inputs.test_repository == ''
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Git
+        run: |
+          git config --global user.name "Test User"
+          git config --global user.email "test@example.com"
+
+      - name: Test with current repository
+        uses: ./ # Use local action
+        with:
+          production_branch: ${{ github.event.inputs.production_branch }}
+          develop_branch: ${{ github.event.inputs.develop_branch }}
+          labels: ${{ github.event.inputs.labels }}
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Output Results
+        run: |
+          echo "✅ Local test completed successfully!"
+          echo "Check the outputs above for PR details."
