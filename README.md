@@ -12,6 +12,7 @@ A GitHub Action that automatically creates release branch PRs with AI-generated 
 - 📅 **Timestamped Naming**: Uses ISO timestamps for consistent naming
 - 🏷️ **Automatic Tagging**: Creates a git tag for the release
 - 📊 **Comprehensive Data**: Collects all commits and associated PRs between branches
+- 💬 **Draft Release Comments**: Automatically adds PR comments with links to draft releases
 
 ## Usage
 
@@ -99,13 +100,15 @@ jobs:
 
 ## Outputs
 
-| Output           | Description                            |
-| ---------------- | -------------------------------------- |
-| `pr_number`      | The number of the created PR           |
-| `pr_url`         | The URL of the created PR              |
+| Output | Description |
+|:---|:---|
+| `pr_number` | The number of the created PR |
+| `pr_url` | The URL of the created PR |
 | `release_branch` | The name of the created release branch |
-| `release_tag`    | The name of the created git tag        |
-| `release_notes`  | The generated release notes            |
+| `release_tag` | The name of the created git tag |
+| `release_notes` | The generated release notes |
+| `draft_release_url` | The URL of the created draft release |
+| `draft_release_id` | The ID of the created draft release |
 
 ## AI Integration
 
@@ -126,6 +129,8 @@ This action uses Google Gemini API for generating release notes. Gemini offers e
 5. **PR Creation**: Creates a pull request from the release branch to the production branch
 6. **Labeling**: Applies specified labels to the PR
 7. **Tagging**: Creates a git tag for the release
+8. **Draft Release**: Creates a draft release with the generated notes
+9. **PR Comment**: Automatically adds a comment to the PR with a link to the draft release
 
 ## Release Notes Format
 

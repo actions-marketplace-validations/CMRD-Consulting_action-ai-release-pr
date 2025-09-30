@@ -34563,7 +34563,7 @@ async function run() {
       owner,
       repo,
       productionBranch,
-      developBranch
+      developBranch,
     );
     console.log(`Found ${commits.length} commits between ${productionBranch} and ${developBranch}`);
 
@@ -34644,19 +34644,12 @@ async function run() {
       repo,
       releaseTag,
       releaseName,
-      releaseNotes
+      releaseNotes,
     );
     console.log(`Created draft release: ${draftRelease.html_url}`);
 
     // Add comment to PR with release link
-    await addCommentToPR(
-      octokit,
-      owner,
-      repo,
-      pr.number,
-      draftRelease.html_url,
-      releaseTag
-    );
+    await addCommentToPR(octokit, owner, repo, pr.number, draftRelease.html_url, releaseTag);
     console.log(`Added comment to PR #${pr.number} with release link`);
 
     // Set outputs
@@ -34772,7 +34765,7 @@ Format the response as markdown without any headers or separators.`;
         params: {
           key: apiKey,
         },
-      }
+      },
     );
 
     // Handle Gemini API response structure
