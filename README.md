@@ -88,24 +88,24 @@ jobs:
 
 ## Inputs
 
-| Input | Description | Required | Default |
-|-------|-------------|----------|---------|
-| `labels` | Comma-separated list of labels to apply to the PR | No | `release` |
-| `production_branch` | The production branch name (e.g., main, master) | Yes | - |
-| `develop_branch` | The develop branch name (e.g., develop, dev) | Yes | - |
-| `gemini_api_key` | Google Gemini API key for generating release notes | Yes | - |
-| `gemini_api_url` | Gemini API endpoint URL | No | `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent` |
-| `github_token` | GitHub token for API access | Yes | - |
+| Input               | Description                                        | Required | Default                                                                                    |
+| ------------------- | -------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------ |
+| `labels`            | Comma-separated list of labels to apply to the PR  | No       | `release`                                                                                  |
+| `production_branch` | The production branch name (e.g., main, master)    | Yes      | -                                                                                          |
+| `develop_branch`    | The develop branch name (e.g., develop, dev)       | Yes      | -                                                                                          |
+| `gemini_api_key`    | Google Gemini API key for generating release notes | Yes      | -                                                                                          |
+| `gemini_api_url`    | Gemini API endpoint URL                            | No       | `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent` |
+| `github_token`      | GitHub token for API access                        | Yes      | -                                                                                          |
 
 ## Outputs
 
-| Output | Description |
-|--------|-------------|
-| `pr_number` | The number of the created PR |
-| `pr_url` | The URL of the created PR |
+| Output           | Description                            |
+| ---------------- | -------------------------------------- |
+| `pr_number`      | The number of the created PR           |
+| `pr_url`         | The URL of the created PR              |
 | `release_branch` | The name of the created release branch |
-| `release_tag` | The name of the created git tag |
-| `release_notes` | The generated release notes |
+| `release_tag`    | The name of the created git tag        |
+| `release_notes`  | The generated release notes            |
 
 ## AI Integration
 
@@ -136,6 +136,85 @@ The Gemini-generated release notes include:
 - **Feature Highlights**: Major features and improvements are highlighted
 - **Bug Fixes**: Bug fixes and other improvements are listed
 - **Concise Format**: Keeps under 500 words for readability
+
+## Example Generated PR
+
+Here's an example of what a generated release PR looks like:
+
+### PR Title
+
+```
+Release 2024-01-15T14-30-22-123Z
+```
+
+### PR Body
+
+```markdown
+## Release Notes
+
+This release introduces significant improvements to our authentication system and resolves several critical bugs that were affecting user experience.
+
+**Authentication Enhancements:**
+
+- Implemented OAuth 2.0 integration with Google and GitHub providers
+- Added multi-factor authentication (MFA) support for enhanced security
+- Improved session management with automatic token refresh
+
+**Bug Fixes:**
+
+- Fixed memory leak in data processing pipeline that was causing performance degradation
+- Resolved issue where users couldn't reset passwords via email
+- Corrected validation error that was preventing form submissions on mobile devices
+
+**Performance Improvements:**
+
+- Optimized database queries resulting in 40% faster page load times
+- Implemented caching layer for frequently accessed data
+- Reduced bundle size by removing unused dependencies
+
+## Changes
+
+This release includes 15 commits and 8 pull requests.
+
+### Pull Requests
+
+- [#234](https://github.com/your-org/your-repo/pull/234): Add OAuth 2.0 integration by @johndoe
+- [#235](https://github.com/your-org/your-repo/pull/235): Implement MFA support by @janesmith
+- [#236](https://github.com/your-org/your-repo/pull/236): Fix memory leak in data processing by @bobwilson
+- [#237](https://github.com/your-org/your-repo/pull/237): Resolve password reset email issue by @alicebrown
+- [#238](https://github.com/your-org/your-repo/pull/238): Fix mobile form validation by @charliegreen
+- [#239](https://github.com/your-org/your-repo/pull/239): Optimize database queries by @davidlee
+- [#240](https://github.com/your-org/your-repo/pull/240): Add caching layer by @evewhite
+- [#241](https://github.com/your-org/your-repo/pull/241): Remove unused dependencies by @frankblack
+
+### Commits
+
+- `a1b2c3d`: feat: add OAuth 2.0 integration with Google and GitHub
+- `b2c3d4e`: feat: implement multi-factor authentication support
+- `c3d4e5f`: fix: resolve memory leak in data processing pipeline
+- `d4e5f6g`: fix: correct password reset email functionality
+- `e5f6g7h`: fix: resolve mobile form validation issues
+- `f6g7h8i`: perf: optimize database queries for better performance
+- `g7h8i9j`: feat: implement caching layer for frequently accessed data
+- `h8i9j0k`: chore: remove unused dependencies to reduce bundle size
+- `i9j0k1l`: docs: update API documentation for new authentication endpoints
+- `j0k1l2m`: test: add unit tests for OAuth integration
+- `k1l2m3n`: test: add integration tests for MFA functionality
+- `l2m3n4o`: style: format code according to project standards
+- `m3n4o5p`: refactor: extract common authentication utilities
+- `n4o5p6q`: build: update webpack configuration for better tree shaking
+- `o5p6q7r`: ci: add automated security scanning to deployment pipeline
+
+... and 0 more commits
+```
+
+### PR Metadata
+
+- **Labels Applied**: `release`, `automated`
+- **Release Branch**: `release/2024-01-15T14-30-22-123Z`
+- **Git Tag**: `Release-2024-01-15T14-30-22-123Z`
+- **Base Branch**: `main`
+- **Head Branch**: `release/2024-01-15T14-30-22-123Z`
 
 ## Fallback Behavior
 
@@ -184,6 +263,7 @@ If you encounter any issues or have questions, please:
 ## Changelog
 
 ### v1.0.0
+
 - Initial release
 - Basic PR creation functionality
 - AI-powered release notes generation
