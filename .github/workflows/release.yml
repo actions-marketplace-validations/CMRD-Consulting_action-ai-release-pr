@@ -75,7 +75,7 @@ jobs:
           docker buildx build $PUSH --platform=$PLATFORMS -t $IMAGE .
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
         env:
-          IMAGE: ghcr.io/${{ github.repository }}:${{ steps.release.outputs.version }}
+          IMAGE: ghcr.io/cmrd-consulting/action-ai-release-pr:${{ steps.release.outputs.version }}
           PLATFORMS: linux/arm64/v8,linux/amd64
           PUSH: ${{ steps.release.outputs.publish && '--push' || '' }}
 
