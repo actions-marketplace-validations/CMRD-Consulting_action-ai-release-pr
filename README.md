@@ -227,7 +227,7 @@ This release includes 15 commits and 8 pull requests.
 
 The action creates a comprehensive pull request with AI-generated release notes, detailed commit information, and associated pull requests.
 
-![Generated Pull Request](docs/screenshots/pr-description.png)
+![Screenshot of the generated pull request description](docs/screenshots/pr-description.png)
 
 _Screenshot showing the complete PR description with release notes, changes summary, and detailed commit/PR lists._
 
