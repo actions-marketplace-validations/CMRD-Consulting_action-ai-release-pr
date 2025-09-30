@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+coverage/
+
+# Generated files
+*.min.js
+*.bundle.js
+
+# Package files
+package-lock.json
+
+# Documentation that should not be formatted
+*.md
+!README.md
+
+# Config files that have specific formatting
+.gitignore
+.nvmrc

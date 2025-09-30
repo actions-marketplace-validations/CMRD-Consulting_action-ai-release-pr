@@ -1,0 +1,36 @@
+name: "AI Release PR Creator"
+description: "Creates a release branch PR with AI-generated release notes using Google Gemini"
+author: "CMRD Consulting"
+homepage: "https://github.com/CMRD-Consulting/action-ai-release-pr"
+url: "https://github.com/CMRD-Consulting/action-ai-release-pr"
+branding:
+  icon: "git-pull-request"
+  color: "blue"
+
+inputs:
+  labels:
+    description: "Comma-separated list of labels to apply to the PR"
+    required: false
+    default: "release"
+  production_branch:
+    description: "The production branch name (e.g., main, master)"
+    required: true
+    default: "main"
+  develop_branch:
+    description: "The develop branch name (e.g., develop, dev)"
+    required: true
+    default: "develop"
+  gemini_api_key:
+    description: "Google Gemini API key for generating release notes"
+    required: true
+  gemini_api_url:
+    description: "Gemini API endpoint URL"
+    required: false
+    default: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
+  github_token:
+    description: "GitHub token for API access"
+    required: true
+
+runs:
+  using: "node20"
+  main: "dist/index.js"

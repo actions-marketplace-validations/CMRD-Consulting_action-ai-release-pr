@@ -1,0 +1,59 @@
+{
+  "name": "@cmrd/action-ai-release-pr",
+  "version": "1.0.0",
+  "description": "GitHub Action to create release PRs with AI-generated release notes using Google Gemini",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "ncc build src/index.js -o dist",
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "test:watch": "jest --watch",
+    "lint": "eslint src/**/*.js scripts/**/*.js",
+    "lint:fix": "eslint src/**/*.js scripts/**/*.js --fix",
+    "format": "prettier --write src/**/*.js scripts/**/*.js",
+    "format:check": "prettier --check src/**/*.js scripts/**/*.js",
+    "pre-commit": "npm run lint && npm run format:check && npm test"
+  },
+  "keywords": [
+    "github-action",
+    "release",
+    "pr",
+    "ai",
+    "gemini",
+    "release-notes",
+    "automation",
+    "cmrd"
+  ],
+  "author": "CMRD Consulting <info@cmrd.dev>",
+  "homepage": "https://cmrd.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CMRD-Consulting/action-ai-release-pr.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CMRD-Consulting/action-ai-release-pr/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "dependencies": {
+    "@actions/core": "^1.10.0",
+    "@actions/github": "^6.0.0",
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.36.0",
+    "@types/jest": "^29.5.0",
+    "@typescript-eslint/eslint-plugin": "^8.45.0",
+    "@typescript-eslint/parser": "^8.45.0",
+    "@vercel/ncc": "^0.38.0",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "jest": "^29.7.0",
+    "jest-mock-extended": "^3.0.0",
+    "prettier": "^3.6.2"
+  }
+}

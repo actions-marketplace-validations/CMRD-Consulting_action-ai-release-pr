@@ -1,0 +1,39 @@
+name: Test Release PR Creator Locally
+on:
+  workflow_dispatch:
+    inputs:
+      production_branch:
+        description: "Production branch name"
+        required: true
+        default: "main"
+      develop_branch:
+        description: "Develop branch name"
+        required: true
+        default: "develop"
+      labels:
+        description: "Labels to apply (comma-separated)"
+        required: false
+        default: "release,test"
+
+jobs:
+  test-release-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Fetch all history for proper git context
+
+      - name: Setup Git
+        run: |
+          git config --global user.name "Test User"
+          git config --global user.email "test@example.com"
+
+      - name: Create Release PR
+        uses: ./ # Use local action
+        with:
+          production_branch: ${{ github.event.inputs.production_branch }}
+          develop_branch: ${{ github.event.inputs.develop_branch }}
+          labels: ${{ github.event.inputs.labels }}
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}

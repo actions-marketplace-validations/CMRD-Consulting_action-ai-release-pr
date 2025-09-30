@@ -1,0 +1,39 @@
+name: Create Release PR
+on:
+  workflow_dispatch:
+    inputs:
+      production_branch:
+        description: "Production branch name"
+        required: true
+        default: "main"
+      develop_branch:
+        description: "Develop branch name"
+        required: true
+        default: "develop"
+      labels:
+        description: "Labels to apply (comma-separated)"
+        required: false
+        default: "release,automated"
+
+jobs:
+  create-release-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create Release PR
+        uses: ./ # Use local action for development
+        with:
+          production_branch: ${{ github.event.inputs.production_branch }}
+          develop_branch: ${{ github.event.inputs.develop_branch }}
+          labels: ${{ github.event.inputs.labels }}
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Output Results
+        run: |
+          echo "PR Number: ${{ steps.create-release-pr.outputs.pr_number }}"
+          echo "PR URL: ${{ steps.create-release-pr.outputs.pr_url }}"
+          echo "Release Branch: ${{ steps.create-release-pr.outputs.release_branch }}"
+          echo "Release Tag: ${{ steps.create-release-pr.outputs.release_tag }}"
