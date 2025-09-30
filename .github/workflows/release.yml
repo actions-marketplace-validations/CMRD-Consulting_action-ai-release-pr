@@ -42,7 +42,8 @@ jobs:
         name: Prepare release
         uses: mgoltzsche/conventional-release@v0.7.5
         with:
+          release-branch: master
           github-release-draft: true
-          ignore-commits-before: 9e41f6200e107adc2a0146564555d09723273bf5
           update-major-tag: true
           commit-files: ./action.yml
+          ignore-commits-before: 9e41f6200e107adc2a0146564555d09723273bf5
