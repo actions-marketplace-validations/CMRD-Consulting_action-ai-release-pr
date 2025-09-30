@@ -22,6 +22,7 @@ describe('Integration Tests - Main Run Function', () => {
       rest: {
         repos: {
           compareCommits: jest.fn(),
+          createRelease: jest.fn(),
         },
         git: {
           getRef: jest.fn(),
@@ -71,6 +72,19 @@ describe('Integration Tests - Main Run Function', () => {
 
     mockOctokit.rest.git.createRef.mockResolvedValue({});
 
+    mockOctokit.rest.repos.createRelease.mockResolvedValue({
+      data: {
+        id: 12345,
+        html_url:
+          'https://github.com/test-owner/test-repo/releases/tag/Release-2025-09-30T17-54-09-128Z',
+        tag_name: 'Release-2025-09-30T17-54-09-128Z',
+        name: 'Release 2025-09-30T17-54-09-128Z',
+        body: 'Generated release notes',
+        draft: true,
+        prerelease: false,
+      },
+    });
+
     await run();
 
     // Verify all API calls were made
@@ -109,6 +123,11 @@ describe('Integration Tests - Main Run Function', () => {
     );
     expect(core.setOutput).toHaveBeenCalledWith('release_tag', expect.stringContaining('Release-'));
     expect(core.setOutput).toHaveBeenCalledWith('release_notes', expect.any(String));
+    expect(core.setOutput).toHaveBeenCalledWith(
+      'draft_release_url',
+      expect.stringContaining('releases/tag/'),
+    );
+    expect(core.setOutput).toHaveBeenCalledWith('draft_release_id', 12345);
   });
 
   it('should handle Gemini API failure and use fallback', async () => {
@@ -140,6 +159,19 @@ describe('Integration Tests - Main Run Function', () => {
     mockOctokit.rest.issues.addLabels.mockResolvedValue({});
 
     mockOctokit.rest.git.createRef.mockResolvedValue({});
+
+    mockOctokit.rest.repos.createRelease.mockResolvedValue({
+      data: {
+        id: 12345,
+        html_url:
+          'https://github.com/test-owner/test-repo/releases/tag/Release-2025-09-30T17-54-09-133Z',
+        tag_name: 'Release-2025-09-30T17-54-09-133Z',
+        name: 'Release 2025-09-30T17-54-09-133Z',
+        body: 'Generated release notes',
+        draft: true,
+        prerelease: false,
+      },
+    });
 
     // Mock Gemini API failure
     axios.post.mockRejectedValue(new Error('Gemini API Error'));
@@ -187,6 +219,19 @@ describe('Integration Tests - Main Run Function', () => {
     mockOctokit.rest.issues.addLabels.mockResolvedValue({});
 
     mockOctokit.rest.git.createRef.mockResolvedValue({});
+
+    mockOctokit.rest.repos.createRelease.mockResolvedValue({
+      data: {
+        id: 12345,
+        html_url:
+          'https://github.com/test-owner/test-repo/releases/tag/Release-2025-09-30T17-54-09-134Z',
+        tag_name: 'Release-2025-09-30T17-54-09-134Z',
+        name: 'Release 2025-09-30T17-54-09-134Z',
+        body: 'Generated release notes',
+        draft: true,
+        prerelease: false,
+      },
+    });
 
     await run();
 
@@ -250,6 +295,19 @@ describe('Integration Tests - Main Run Function', () => {
     mockOctokit.rest.issues.addLabels.mockResolvedValue({});
 
     mockOctokit.rest.git.createRef.mockResolvedValue({});
+
+    mockOctokit.rest.repos.createRelease.mockResolvedValue({
+      data: {
+        id: 12345,
+        html_url:
+          'https://github.com/test-owner/test-repo/releases/tag/Release-2024-01-01T12-00-00-000Z',
+        tag_name: 'Release-2024-01-01T12-00-00-000Z',
+        name: 'Release 2024-01-01T12-00-00-000Z',
+        body: 'Generated release notes',
+        draft: true,
+        prerelease: false,
+      },
+    });
 
     await run();
 

@@ -34637,12 +34637,36 @@ async function run() {
     });
     console.log(`Created tag: ${releaseTag}`);
 
+    // Create a draft release
+    const draftRelease = await createDraftRelease(
+      octokit,
+      owner,
+      repo,
+      releaseTag,
+      releaseName,
+      releaseNotes
+    );
+    console.log(`Created draft release: ${draftRelease.html_url}`);
+
+    // Add comment to PR with release link
+    await addCommentToPR(
+      octokit,
+      owner,
+      repo,
+      pr.number,
+      draftRelease.html_url,
+      releaseTag
+    );
+    console.log(`Added comment to PR #${pr.number} with release link`);
+
     // Set outputs
     core.setOutput('pr_number', pr.number);
     core.setOutput('pr_url', pr.html_url);
     core.setOutput('release_branch', releaseBranchName);
     core.setOutput('release_tag', releaseTag);
     core.setOutput('release_notes', releaseNotes);
+    core.setOutput('draft_release_url', draftRelease.html_url);
+    core.setOutput('draft_release_id', draftRelease.id);
   } catch (error) {
     core.setFailed(error.message);
   }
@@ -34818,6 +34842,49 @@ async function createReleaseBranch(octokit, owner, repo, sourceBranch, newBranch
   });
 }
 
+async function createDraftRelease(octokit, owner, repo, tag, name, body) {
+  try {
+    const { data: release } = await octokit.rest.repos.createRelease({
+      owner,
+      repo,
+      tag_name: tag,
+      name: name,
+      body: body,
+      draft: true,
+      prerelease: false,
+    });
+    return release;
+  } catch (error) {
+    console.warn(`Could not create draft release: ${error.message}`);
+    throw error;
+  }
+}
+
+async function addCommentToPR(octokit, owner, repo, prNumber, releaseUrl, releaseTag) {
+  try {
+    const commentBody = `## 🚀 Draft Release Created
+
+A draft release has been created for this PR:
+
+**Release:** [${releaseTag}](${releaseUrl})
+
+The release is currently in draft status and can be reviewed and published when ready.
+
+---
+*This comment was automatically added by the Release PR Creator*`;
+
+    await octokit.rest.issues.createComment({
+      owner,
+      repo,
+      issue_number: prNumber,
+      body: commentBody,
+    });
+  } catch (error) {
+    console.warn(`Could not add comment to PR #${prNumber}: ${error.message}`);
+    // Don't throw error - comment is not critical
+  }
+}
+
 // Export functions for testing
 module.exports = {
   run,
@@ -34826,6 +34893,8 @@ module.exports = {
   generateReleaseNotes,
   generateFallbackReleaseNotes,
   createReleaseBranch,
+  createDraftRelease,
+  addCommentToPR,
 };
 
 // Only run the action if not in test environment

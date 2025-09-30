@@ -25,14 +25,12 @@ fi
 
 # Check if we have the required environment variables
 if [ -z "$GEMINI_API_KEY" ]; then
-    echo "❌ GEMINI_API_KEY is not set. Please run:"
-    echo "   source scripts/set-env.sh"
+    echo "❌ GEMINI_API_KEY is not set. Please run add/updated .env file."
     exit 1
 fi
 
 if [ -z "$GITHUB_TOKEN" ]; then
-    echo "❌ GITHUB_TOKEN is not set. Please run:"
-    echo "   source scripts/set-env.sh"
+    echo "❌ GITHUB_TOKEN is not set. Please run add/updated .env file."
     exit 1
 fi
 
