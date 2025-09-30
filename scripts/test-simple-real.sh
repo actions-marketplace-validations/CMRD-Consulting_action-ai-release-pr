@@ -37,15 +37,26 @@ if [ $? -ne 0 ]; then
 fi
 
 # Check for required environment variables
-if [[ -z "$GEMINI_API_KEY" ]]; then
-    echo "❌ GEMINI_API_KEY not set"
-    echo "Run: source scripts/set-env.sh"
+if [[ -z "$GEMINI_API_KEY" || "$GEMINI_API_KEY" == "your-gemini-api-key-here" ]]; then
+    echo "❌ GEMINI_API_KEY not set or is using the placeholder value."
+    echo ""
+    echo "🔧 To fix this:"
+    echo "1. Copy the example environment file: cp .env.example .env"
+    echo "2. Get a Gemini API key from: https://ai.google.dev/"
+    echo "3. Update the GEMINI_API_KEY in your .env file with your key."
+    echo "4. Then run this script again."
     exit 1
 fi
 
-if [[ -z "$GITHUB_TOKEN" ]]; then
-    echo "❌ GITHUB_TOKEN not set"
-    echo "Run: source scripts/set-env.sh"
+if [[ -z "$GITHUB_TOKEN" || "$GITHUB_TOKEN" == "your-github-token-here" ]]; then
+    echo "❌ GITHUB_TOKEN not set or is using the placeholder value."
+    echo ""
+    echo "🔧 To fix this:"
+    echo "1. Copy the example environment file if you haven't already: cp .env.example .env"
+    echo "2. Get a GitHub token from: https://github.com/settings/tokens"
+    echo "   (Required permissions: repo, workflow)"
+    echo "3. Update the GITHUB_TOKEN in your .env file with your token."
+    echo "4. Then run this script again."
     exit 1
 fi
 

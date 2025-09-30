@@ -22,7 +22,7 @@ describe('createReleaseBranch', () => {
       'test-owner',
       'test-repo',
       'develop',
-      'release/2024-01-01T00-00-00-000Z'
+      'release/2024-01-01T00-00-00-000Z',
     );
 
     expect(mockOctokit.rest.git.getRef).toHaveBeenCalledWith({
@@ -49,8 +49,8 @@ describe('createReleaseBranch', () => {
         'test-owner',
         'test-repo',
         'nonexistent-branch',
-        'release/2024-01-01T00-00-00-000Z'
-      )
+        'release/2024-01-01T00-00-00-000Z',
+      ),
     ).rejects.toThrow('Branch not found');
   });
 
@@ -69,8 +69,8 @@ describe('createReleaseBranch', () => {
         'test-owner',
         'test-repo',
         'develop',
-        'release/2024-01-01T00-00-00-000Z'
-      )
+        'release/2024-01-01T00-00-00-000Z',
+      ),
     ).rejects.toThrow('Branch already exists');
   });
 
@@ -86,7 +86,7 @@ describe('createReleaseBranch', () => {
       'test-owner',
       'test-repo',
       'main',
-      'release/feature-branch'
+      'release/feature-branch',
     );
 
     expect(mockOctokit.rest.git.getRef).toHaveBeenCalledWith({
