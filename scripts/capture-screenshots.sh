@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 # Script to help capture screenshots for documentation
 # This script runs the action and provides instructions for capturing screenshots
