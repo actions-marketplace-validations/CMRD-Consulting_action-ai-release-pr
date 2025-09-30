@@ -221,24 +221,6 @@ This release includes 15 commits and 8 pull requests.
 - **Base Branch**: `main`
 - **Head Branch**: `release/2024-01-15T14-30-22-123Z`
 
-## Screenshots
-
-### Generated Pull Request
-
-The action creates a comprehensive pull request with AI-generated release notes, detailed commit information, and associated pull requests.
-
-![Generated Pull Request](docs/screenshots/pr-description.png)
-
-_Screenshot showing the complete PR description with release notes, changes summary, and detailed commit/PR lists._
-
-### Draft Release Comment
-
-After creating the draft release, the action automatically adds a comment to the PR with a direct link to the draft release for easy access.
-
-![Draft Release Comment](docs/screenshots/draft-release-comment.png)
-
-_Screenshot showing the automatic comment added to the PR with a link to the draft release._
-
 ## Fallback Behavior
 
 If Gemini generation fails, the action falls back to generating basic release notes that include:
