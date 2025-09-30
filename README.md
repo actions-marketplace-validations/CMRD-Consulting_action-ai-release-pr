@@ -100,15 +100,15 @@ jobs:
 
 ## Outputs
 
-| Output | Description |
-|:---|:---|
-| `pr_number` | The number of the created PR |
-| `pr_url` | The URL of the created PR |
-| `release_branch` | The name of the created release branch |
-| `release_tag` | The name of the created git tag |
-| `release_notes` | The generated release notes |
-| `draft_release_url` | The URL of the created draft release |
-| `draft_release_id` | The ID of the created draft release |
+| Output              | Description                            |
+| :------------------ | :------------------------------------- |
+| `pr_number`         | The number of the created PR           |
+| `pr_url`            | The URL of the created PR              |
+| `release_branch`    | The name of the created release branch |
+| `release_tag`       | The name of the created git tag        |
+| `release_notes`     | The generated release notes            |
+| `draft_release_url` | The URL of the created draft release   |
+| `draft_release_id`  | The ID of the created draft release    |
 
 ## AI Integration
 
@@ -220,6 +220,24 @@ This release includes 15 commits and 8 pull requests.
 - **Git Tag**: `Release-2024-01-15T14-30-22-123Z`
 - **Base Branch**: `main`
 - **Head Branch**: `release/2024-01-15T14-30-22-123Z`
+
+## Screenshots
+
+### Generated Pull Request
+
+The action creates a comprehensive pull request with AI-generated release notes, detailed commit information, and associated pull requests.
+
+![Screenshot of the generated pull request description](docs/screenshots/pr-description.png)
+
+_Screenshot showing the complete PR description with release notes, changes summary, and detailed commit/PR lists._
+
+### Draft Release Comment
+
+After creating the draft release, the action automatically adds a comment to the PR with a direct link to the draft release for easy access.
+
+![Screenshot of the draft release comment on the pull request](docs/screenshots/draft-release-comment.png)
+
+_Screenshot showing the automatic comment added to the PR with a link to the draft release._
 
 ## Fallback Behavior
 
