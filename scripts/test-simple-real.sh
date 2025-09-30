@@ -37,28 +37,26 @@ if [ $? -ne 0 ]; then
 fi
 
 # Check for required environment variables
-if [[ -z "$GEMINI_API_KEY" || "$GEMINI_API_KEY" == "your-gemini-api-key" ]]; then
-    echo "❌ GEMINI_API_KEY not set or using placeholder value"
+if [[ -z "$GEMINI_API_KEY" || "$GEMINI_API_KEY" == "your-gemini-api-key-here" ]]; then
+    echo "❌ GEMINI_API_KEY not set or is using the placeholder value."
     echo ""
     echo "🔧 To fix this:"
-    echo "1. Get a Gemini API key from: https://ai.google.dev/"
-    echo "2. Create a .env file with your API key:"
-    echo "   echo 'GEMINI_API_KEY=your-actual-key' > .env"
-    echo "   echo 'GITHUB_TOKEN=your-github-token' >> .env"
-    echo "4. Then run this script again"
+    echo "1. Copy the example environment file: cp .env.example .env"
+    echo "2. Get a Gemini API key from: https://ai.google.dev/"
+    echo "3. Update the GEMINI_API_KEY in your .env file with your key."
+    echo "4. Then run this script again."
     exit 1
 fi
 
-if [[ -z "$GITHUB_TOKEN" || "$GITHUB_TOKEN" == "your-github-token" ]]; then
-    echo "❌ GITHUB_TOKEN not set or using placeholder value"
+if [[ -z "$GITHUB_TOKEN" || "$GITHUB_TOKEN" == "your-github-token-here" ]]; then
+    echo "❌ GITHUB_TOKEN not set or is using the placeholder value."
     echo ""
     echo "🔧 To fix this:"
-    echo "1. Get a GitHub token from: https://github.com/settings/tokens"
-    echo "   Required permissions: repo, workflow"
-    echo "2. Create a .env file with your token:"
-    echo "   echo 'GITHUB_TOKEN=your-actual-token' > .env"
-    echo "   echo 'GEMINI_API_KEY=your-gemini-key' >> .env"
-    echo "4. Then run this script again"
+    echo "1. Copy the example environment file if you haven't already: cp .env.example .env"
+    echo "2. Get a GitHub token from: https://github.com/settings/tokens"
+    echo "   (Required permissions: repo, workflow)"
+    echo "3. Update the GITHUB_TOKEN in your .env file with your token."
+    echo "4. Then run this script again."
     exit 1
 fi
 
