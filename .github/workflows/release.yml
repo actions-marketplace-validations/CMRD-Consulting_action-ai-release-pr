@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - master
+
+    tags:
+      - v*.*.*
+
+  pull_request:
+    branches:
+      - master
+
+# Ensure builds run sequentially per branch, cancel running PR/branch builds.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+# Grant write access to github.token.
+# (On pull_request builds, github.token provides read-only permissions.)
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v3
+        with:
+          # To reduce the attack surface, don't expose the token to subsequent
+          # steps implicitly, particularly not to custom, 3rd party build logic.
+          # See https://github.com/actions/checkout/issues/485
+          persist-credentials: false
+          fetch-depth: 0
+
+      - id: release
+        name: Prepare release
+        uses: mgoltzsche/conventional-release@v0.7.5
+        with:
+          release-branch: master
+          github-release-draft: true
+          update-major-tag: true
+          commit-files: ./action.yml
+          ignore-commits-before: 9e41f6200e107adc2a0146564555d09723273bf5
