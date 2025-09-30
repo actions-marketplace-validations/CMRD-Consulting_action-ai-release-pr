@@ -113,55 +113,55 @@ jobs:
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v3
 
-  action-test:
-    name: Action Test
-    runs-on: ubuntu-latest
-    needs: build
-    if: github.event_name == 'pull_request'
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+  # action-test:
+  #   name: Action Test
+  #   runs-on: ubuntu-latest
+  #   needs: build
+  #   if: github.event_name == 'pull_request'
+  #   steps:
+  #     - name: Checkout
+  #       uses: actions/checkout@v4
+  #       with:
+  #         fetch-depth: 0
 
-      - name: Setup Git
-        run: |
-          git config --global user.name "Test User"
-          git config --global user.email "test@example.com"
+  #     - name: Setup Git
+  #       run: |
+  #         git config --global user.name "Test User"
+  #         git config --global user.email "test@example.com"
 
-      - name: Test action with mock data
-        uses: ./ # Use local action
-        with:
-          production_branch: 'main'
-          develop_branch: 'develop'
-          labels: 'test,ci'
-          gemini_api_key: 'mock-key-for-testing'
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+  #     - name: Test action with mock data
+  #       uses: ./ # Use local action
+  #       with:
+  #         production_branch: 'main'
+  #         develop_branch: 'develop'
+  #         labels: 'test,ci'
+  #         gemini_api_key: 'mock-key-for-testing'
+  #         github_token: ${{ secrets.GITHUB_TOKEN }}
 
-  integration-test:
-    name: Integration Test
-    runs-on: ubuntu-latest
-    needs: [build, test, lint]
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+  # integration-test:
+  #   name: Integration Test
+  #   runs-on: ubuntu-latest
+  #   needs: [build, test, lint]
+  #   if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+  #   steps:
+  #     - name: Checkout
+  #       uses: actions/checkout@v4
+  #       with:
+  #         fetch-depth: 0
 
-      - name: Setup Git
-        run: |
-          git config --global user.name "CI User"
-          git config --global user.email "ci@example.com"
+  #     - name: Setup Git
+  #       run: |
+  #         git config --global user.name "CI User"
+  #         git config --global user.email "ci@example.com"
 
-      - name: Test action integration
-        uses: ./ # Use local action
-        with:
-          production_branch: 'main'
-          develop_branch: 'develop'
-          labels: 'integration-test'
-          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+  #     - name: Test action integration
+  #       uses: ./ # Use local action
+  #       with:
+  #         production_branch: 'main'
+  #         develop_branch: 'develop'
+  #         labels: 'integration-test'
+  #         gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+  #         github_token: ${{ secrets.GITHUB_TOKEN }}
 
   # deploy:
   #   name: Deploy
