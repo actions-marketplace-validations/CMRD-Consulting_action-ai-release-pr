@@ -31,6 +31,7 @@ Conventional commits follow a specific format that makes it easy to understand w
 ## Examples
 
 ```bash
+# With subject (recommended)
 feat: add user authentication
 fix: resolve memory leak in data processing
 docs: update API documentation
@@ -41,6 +42,18 @@ test: add unit tests for user service
 build: update webpack configuration
 ci: add automated testing workflow
 chore: update dependencies
+
+# Without subject (also allowed)
+feat:
+fix:
+docs:
+style:
+refactor:
+perf:
+test:
+build:
+ci:
+chore:
 ```
 
 ## Using Commitizen
@@ -75,10 +88,11 @@ Footer with breaking changes or issue references.
 ### Rules
 
 - Use lowercase for type and scope
-- Use sentence case for description
+- Use sentence case for description (when provided)
 - No period at the end of description
 - Keep header under 100 characters
 - Use imperative mood ("add feature" not "added feature")
+- Subject is optional - you can commit with just the type (e.g., `feat:`)
 
 ## Breaking Changes
 
